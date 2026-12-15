@@ -43,7 +43,7 @@
     <header>
       <nav aria-label="Main">
         <a class="brand" href="index.html"><img src="yam.svg" width="36" height="36" alt="" />YAM</a>
-        <a class="wide" href="#features">Features</a><a class="wide" href="#mobile">Mobile</a><a class="wide" href="#start">Get YAM</a>
+        <a class="wide" href="#features">Features</a><a class="wide" href="#mobile">Mobile</a><a class="wide" href="#compare">Compare</a><a class="wide" href="#start">Get YAM</a>
         <div class="switch" role="group" aria-label="Appearance">
           <button data-mode="light" title="Light" aria-label="Light">
             <svg><use href="#sun" /></svg>
@@ -151,8 +151,47 @@
             <button class="layout-preview" data-layout="duo" aria-label="View compact and expanded layouts on iPhone Duo" aria-haspopup="dialog">iPhone Duo</button></figcaption>
         </figure>
       </section>
+      <section id="compare" class="block" aria-labelledby="compare-heading">
+        <div class="eyebrow">03 &nbsp; / &nbsp; Compare</div>
+        <h2 id="compare-heading">What fits in one workspace?</h2>
+        <p class="lede">In YAM, you can run Claude Code over SSH and put a live Blender window from your Mac right beside it. Both panels share one tab.</p>
+        <div class="comparison">
+          <table aria-labelledby="compare-heading">
+            <thead>
+              <tr><th scope="col">Workflow</th><th scope="col">YAM</th><th scope="col">Herdr Desktop</th><th scope="col">cmux</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Embed a running Mac app</th>
+                <td><span>Attach a window by title or process ID. Resize it in a split and interact with the original app.</span></td>
+                <td><span>Herdr documents <a href="https://github.com/herdrdev/herdr-app#readme">terminals and mod panels</a>. We couldn’t verify a built-in way to attach a Mac window.</span></td>
+                <td><span>The project has an <a href="https://github.com/manaflow-ai/cmux/issues/13984">open proposal</a> for external app panels.</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Work across machines</th>
+                <td><span>Choose a host for each terminal. Mix local and SSH sessions in the same split.</span></td>
+                <td><span><a href="https://github.com/herdrdev/herdr-app#work-on-another-machine">Each space belongs to one machine.</a> Agents from different machines share a sidebar.</span></td>
+                <td><span><a href="https://cmux.com/docs/ssh">cmux ssh</a> creates a remote workspace. Its browser uses the remote machine’s network.</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Review changes</th>
+                <td><span>Edit files, switch between unified and split diffs, and leave line comments for an agent.</span></td>
+                <td><span>The <a href="https://herdr.dev/layouts/herdrdev/threads/">Threads layout</a> includes file previews and expandable diffs.</span></td>
+                <td><span>Navigate files and hunks in the <a href="https://cmux.com/docs/keyboard-shortcuts#diff-viewer">diff viewer</a> and mark files as viewed.</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Continue on mobile</th>
+                <td><span><a href="mobile.html#mobile-setup">Pair with your Mac</a> to use terminals and see live app previews on iPhone or iPad. Mobile is in testing.</span></td>
+                <td><span>The <a href="https://herdr.dev/mobile/">iOS and Android apps</a> connect directly to each machine over SSH.</span></td>
+                <td><span><a href="https://cmux.com/ios">Mirror Mac terminals</a> on iPhone or iPad. The iOS beta also offers <a href="https://cmux.com/docs/changelog/0.65.0">direct SSH</a>.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-note">Checked against the linked project documentation on <time datetime="2026-12-14">December 14, 2026</time>. The table covers built-in workflows and the named layout. Third-party extensions and manual SSH sessions can add other options.</p>
+      </section>
       <section id="start" class="block">
-        <div class="eyebrow">03 &nbsp; / &nbsp; Public preview</div>
+        <div class="eyebrow">04 &nbsp; / &nbsp; Public preview</div>
         <h2>YAM for Mac.</h2>
         <p class="lede">Version 0.1.0 for Apple silicon · macOS 15 or later</p>
         <p>Apple hasn’t notarized this preview, so macOS may block it from opening. Automatic updates are off. To install, open the disk image and drag YAM to Applications.</p>
@@ -164,7 +203,7 @@
     </main>
     <footer>
       <a class="brand" href="./"><img src="yam.svg" width="28" height="28" alt="" />YAM</a>
-      <a href="#features">Features</a><a href="mobile.html#mobile-setup">Mobile setup</a>
+      <a href="#features">Features</a><a href="#compare">Compare</a><a href="mobile.html#mobile-setup">Mobile setup</a>
       <a href="mobile.html#mobile-privacy">Privacy</a>
     </footer>
     <dialog id="zoom" aria-label="Enlarged screenshot">
