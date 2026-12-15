@@ -59,13 +59,13 @@
         <div class="coast" aria-hidden="true"></div>
         <div class="hero-inner">
           <h1>Yet Another (Agent)<span>Multiplexer</span></h1>
-          <p>Run coding agents beside the apps they’re building. Work on your Mac or over SSH, then pick up the same session on your phone.</p>
+          <p>Embed any Mac app beside your coding agents. Work locally or over SSH, then pick up the same session on your phone.</p>
           <div class="actions">
             <a class="primary" href="#showcase" id="watch-demo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4 20 12 6 20Z" /></svg>
               Watch demo <span>1:38</span>
             </a>
-            <a class="build-note" href="#start">Mac availability <svg><use href="#arrow" /></svg></a>
+            <a class="build-note" href="#start">Download for Mac <svg><use href="#arrow" /></svg></a>
           </div>
         </div>
       </section>
@@ -138,24 +138,28 @@
       <section class="block mobile" id="mobile">
         <div>
           <div class="eyebrow">02 &nbsp; / &nbsp; YAM Mobile</div>
-          <h2>Same session. Smaller screen.</h2>
-          <p>Scan a code to connect over Wi-Fi. Read terminal history, attach a photo or send another prompt while your Mac stays awake with YAM open. On wider displays, keep Spaces and Agents beside two panels.</p>
+          <h2>Same session.<br>On the go.</h2>
+          <p>Check a Blender model beside the agent working on it. Read terminal history, attach a photo or send your next prompt from your phone. Pair over Wi-Fi or connect through Tailscale.</p>
           <a href="mobile.html#mobile-setup">Pair your device <svg><use href="#arrow" /></svg></a>
         </div>
         <figure>
-          <button class="expand" aria-label="Enlarge the phone handoff">
-            <img src="gallery/duo-light.png" data-shot="duo" loading="lazy" width="1280" height="720" alt="YAM Mobile in compact and expanded layouts"/>
+          <button class="expand" aria-label="Enlarge Claude Code and Blender on iPad">
+            <img src="gallery/tablet-light.png" data-shot="tablet" loading="lazy" width="2420" height="1668" alt="Claude Code and a live Blender model side by side in YAM Mobile on iPad"/>
           </button>
           <figcaption>See the layouts on
             <button class="layout-preview" data-layout="phone" aria-label="View an agent request on iPhone" aria-haspopup="dialog">iPhone</button>
-            <button class="layout-preview" data-layout="tablet" aria-label="View Spaces and two panels on iPad" aria-haspopup="dialog">iPad</button></figcaption>
+            <button class="layout-preview" data-layout="duo" aria-label="View compact and expanded layouts on iPhone Duo" aria-haspopup="dialog">iPhone Duo</button></figcaption>
         </figure>
       </section>
       <section id="start" class="block">
-        <div class="eyebrow">03 &nbsp; / &nbsp; Availability</div>
+        <div class="eyebrow">03 &nbsp; / &nbsp; Public preview</div>
         <h2>YAM for Mac.</h2>
-        <p class="lede">YAM is in private testing on Apple silicon. A public installer isn’t available yet.</p>
-        <a href="mobile.html#mobile-setup">Already have YAM? Pair your device ↗</a>
+        <p class="lede">Version 0.1.0 for Apple silicon · macOS 15 or later</p>
+        <p>Apple hasn’t notarized this preview, so macOS may block it from opening. Automatic updates are off. To install, open the disk image and drag YAM to Applications.</p>
+        <div class="download-links">
+          <a class="installer" href="https://github.com/rdeepak2002/yam-site/releases/download/v0.1.0/YAM-0.1.0-arm64.dmg">Download for Mac · 34 MB ↓</a>
+          <a href="https://github.com/rdeepak2002/yam-site/releases/download/v0.1.0/YAM-0.1.0-arm64.dmg.sha256">SHA-256 checksum</a>
+        </div>
       </section>
     </main>
     <footer>
