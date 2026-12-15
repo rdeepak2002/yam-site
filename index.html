@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YAM · Yet Another (Agent) Multiplexer</title>
+    <meta
+      name="description"
+      content="Run agents on your Mac and over SSH. Work with real apps, terminals, project files and live previews side by side."
+    />
+    <meta name="theme-color" content="#ffede0" />
+    <script>
+      try {
+        const saved = localStorage.getItem("yam-mode");
+        document.documentElement.dataset.color = saved === "dark" ? "dark" : "light";
+      } catch {}
+    </script>
+    <link rel="preload" href="fonts/barlowcondensed.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="fonts/yellowtail.ttf" as="font" type="font/ttf" crossorigin />
+    <meta property="og:title" content="YAM · Yet Another (Agent) Multiplexer" />
+    <meta
+      property="og:description"
+      content="Let remote agents open live tools beside your code on Mac. Review a change, see the result and pick up the same project from your phone."
+    />
+    <meta property="og:image" content="https://rdeepak2002.github.io/yam-site/gallery/film-still.png" />
+    <link rel="icon" href="yam.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M7 6h11v11" />
+      </symbol>
+    </svg>
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="index.html"><img src="yam.svg" width="36" height="36" alt="" />YAM</a>
+        <a class="wide" href="#features">Features</a><a class="wide" href="#mobile">Mobile</a><a class="wide" href="#start">Get YAM</a>
+        <div class="switch" role="group" aria-label="Appearance">
+          <button data-mode="light" title="Light" aria-label="Light">
+            <svg><use href="#sun" /></svg>
+          </button>
+          <button data-mode="dark" title="Dark" aria-label="Dark">
+            <svg><use href="#moon" /></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="coast" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <h1>Yet Another (Agent)<span>Multiplexer</span></h1>
+          <p>Run coding agents beside the apps they’re building. Work on your Mac or over SSH, then pick up the same session on your phone.</p>
+          <div class="actions">
+            <a class="primary" href="#showcase" id="watch-demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4 20 12 6 20Z" /></svg>
+              Watch demo <span>1:38</span>
+            </a>
+            <a class="build-note" href="#start">Mac availability <svg><use href="#arrow" /></svg></a>
+          </div>
+        </div>
+      </section>
+      <figure id="showcase">
+        <div class="film-heading"><h2>See YAM in action.</h2></div>
+        <div class="stage">
+          <div class="player">
+            <video
+              id="film"
+              aria-label="Orbit. Build a 3D game with Codex and Claude Code in YAM"
+              controls
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="gallery/film-still.png"
+            >
+              <track kind="captions" srclang="en" label="English" src="gallery/yam.vtt" />
+            </video>
+            <button id="watch" aria-label="Play the YAM film, 98 seconds" aria-controls="film" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M6 4 20 12 6 20Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <details class="tour">
+          <summary>Read the film transcript</summary>
+          <p>The YAM logo appears as the music starts. In the Flight space on the Mac, Codex adds steering and firing to the Orbit starter project. A prototype ship fires cyan beams in a browser panel beside the terminal.</p>
+          <p>In Hangar, Claude Code uses a Blender script to build a rocket ship. Follow-up prompts add swept wings, red stripes and blue engine lights. Claude exports the ship. The user copies <code>assets/kestrel.glb</code>, pastes that path into the Codex prompt in Flight and sees the new model fly.</p>
+          <p>YAM cycles from Light to Dark to Whisker Quest and back to Light. In Whisker Quest, cats represent the coding agents. The open Mac moves aside and a paired Duo unfolds. The user asks Codex to make the beams hot pink. The browser preview updates.</p>
+          <p>Back on the Mac, the user closes the Codex panel. The running game expands across the workspace. The rocket flies through glowing gates. The YAM logo returns as the music fades.</p>
+          <p>The terminal footage comes from real Codex and Claude Code sessions in YAM. We sped up the waits and animated the workspace, Blender viewport and phone handoff. The game uses the exported model. Mobile access requires an awake Mac running YAM.</p>
+        </details>
+      </figure>
+      <section class="block" id="features">
+        <div class="eyebrow">01 &nbsp; / &nbsp; Features</div>
+        <h2>Inside a YAM workspace.</h2>
+        <div class="features">
+          <article>
+            <button class="expand" aria-label="Enlarge blender screenshot" aria-haspopup="dialog">
+              <img src="gallery/blender-light.png" data-shot="blender" loading="lazy" alt="Blender and a terminal side by side in YAM" />
+            </button>
+            <h3>Bring your apps together.</h3>
+            <p>Drag a Mac window onto a space. Keep Blender beside a terminal, resize either panel, or detach the window when you’re done.</p>
+          </article>
+          <article>
+            <button class="expand" aria-label="Enlarge field screenshot" aria-haspopup="dialog">
+              <img src="gallery/field-light.png" data-shot="field" loading="lazy" alt="A local trail guide in YAM’s browser beside the project terminal" />
+            </button>
+            <h3>Let an agent check its work.</h3>
+            <p>An agent can inspect panels in its space and operate the built-in browser. Ask it to open a preview, fill in a form and check the result.</p>
+          </article>
+          <article>
+            <button class="expand" aria-label="Enlarge editor screenshot" aria-haspopup="dialog">
+              <img src="gallery/editor-light.png" data-shot="editor" loading="lazy" alt="Project files and the editor open together" />
+            </button>
+            <h3>Follow a change into the code.</h3>
+            <p>Jump from a project file to a definition. Open Changes for a side-by-side diff and leave a comment on a line.</p>
+          </article>
+          <article id="themes">
+            <button class="expand" aria-label="Enlarge quest screenshot" aria-haspopup="dialog">
+              <img src="gallery/quest-light.png" data-shot="quest" loading="lazy" alt="Whisker Quest with pixel art in the sidebar and above the terminal" />
+            </button>
+            <h3>Give each space its own look.</h3>
+            <p>Switch between Light, Dark and custom themes. In Whisker Quest, each agent gets a cat that battles while it works and celebrates when it’s done.</p>
+          </article>
+        </div>
+      </section>
+      <section class="block mobile" id="mobile">
+        <div>
+          <div class="eyebrow">02 &nbsp; / &nbsp; YAM Mobile</div>
+          <h2>Same session. Smaller screen.</h2>
+          <p>Scan a code to connect over Wi-Fi. Read terminal history, attach a photo or send another prompt while your Mac stays awake with YAM open. On wider displays, keep Spaces and Agents beside two panels.</p>
+          <a href="mobile.html#mobile-setup">Pair your device <svg><use href="#arrow" /></svg></a>
+        </div>
+        <figure>
+          <button class="expand" aria-label="Enlarge the phone handoff">
+            <img src="gallery/duo-light.png" data-shot="duo" loading="lazy" width="1280" height="720" alt="YAM Mobile in compact and expanded layouts"/>
+          </button>
+          <figcaption>See the layouts on
+            <button class="layout-preview" data-layout="phone" aria-label="View an agent request on iPhone" aria-haspopup="dialog">iPhone</button>
+            <button class="layout-preview" data-layout="tablet" aria-label="View Spaces and two panels on iPad" aria-haspopup="dialog">iPad</button></figcaption>
+        </figure>
+      </section>
+      <section id="start" class="block">
+        <div class="eyebrow">03 &nbsp; / &nbsp; Availability</div>
+        <h2>YAM for Mac.</h2>
+        <p class="lede">YAM is in private testing on Apple silicon. A public installer isn’t available yet.</p>
+        <a href="mobile.html#mobile-setup">Already have YAM? Pair your device ↗</a>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="./"><img src="yam.svg" width="28" height="28" alt="" />YAM</a>
+      <a href="#features">Features</a><a href="mobile.html#mobile-setup">Mobile setup</a>
+      <a href="mobile.html#mobile-privacy">Privacy</a>
+    </footer>
+    <dialog id="zoom" aria-label="Enlarged screenshot">
+      <form method="dialog">
+        <button aria-label="Close screenshot">×</button>
+      </form>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>
