@@ -74,13 +74,27 @@ def render(page, preview):
     return page
 
 
+def version_assets(page, root):
+    """Expire both appearances together when either screenshot changes."""
+    def screenshot(match):
+        name = match["name"]
+        key = hashlib.sha256()
+        for mode in ("light", "dark"):
+            key.update((root / "gallery" / f"{name}-{mode}.png").read_bytes())
+        return f'src="gallery/{name}-light.png?v={key.hexdigest()[:12]}"'
+
+    page = re.sub(r'src="gallery/(?P<name>[a-z-]+)-light\.png(?:\?v=[\w-]+)?"', screenshot, page)
+    script = hashlib.sha256((root / "site.js").read_bytes()).hexdigest()[:12]
+    return re.sub(r'src="site\.js(?:\?v=[\w-]+)?"', f'src="site.js?v={script}"', page)
+
+
 def main(index):
     data = subprocess.check_output(["gh", "api", "--paginate", "--slurp",
                                     f"repos/{REPO}/releases?per_page=100"])
     preview = latest(r for page in json.loads(data) for r in page)
     verify(preview)
     page = render(index.read_text(), preview)
-    index.write_text(page)
+    index.write_text(version_assets(page, index.parent))
     print(f"Verified {preview.filename}  {preview.size} bytes  {preview.sha256}")
 
 
